@@ -1,0 +1,1037 @@
+{
+  "interfaceTypes": {},
+  "sharedPropertyTypes": {},
+  "objectTypes": {
+    "KagiKeySet": {
+      "objectType": {
+        "apiName": "KagiKeySet",
+        "description": "One agent keyset, identified by its independently pinned genesis digest. `stateLine` is the native kagi.keyset.state.v1 line.",
+        "displayName": "Kagi Key Set",
+        "pluralDisplayName": "",
+        "primaryKey": "genesis",
+        "titleProperty": "genesis",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "genesis": {
+            "displayName": "Genesis",
+            "rid": "ri.KagiKeySet.genesis",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "head": {
+            "displayName": "Head",
+            "rid": "ri.KagiKeySet.head",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "epoch": {
+            "displayName": "Epoch",
+            "rid": "ri.KagiKeySet.epoch",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.KagiKeySet.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "author": {
+            "displayName": "Author",
+            "rid": "ri.KagiKeySet.author",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "policyDigest": {
+            "displayName": "PolicyDigest",
+            "rid": "ri.KagiKeySet.policyDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "guardians": {
+            "displayName": "Guardians",
+            "rid": "ri.KagiKeySet.guardians",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "threshold": {
+            "displayName": "Threshold",
+            "rid": "ri.KagiKeySet.threshold",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "stateLine": {
+            "displayName": "StateLine",
+            "rid": "ri.KagiKeySet.stateLine",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.KagiKeySet",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.KagiKeySet.kagi-keyset-epochs.KagiEpoch",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "epochs",
+          "displayName": "Epochs",
+          "objectTypeApiName": "KagiEpoch"
+        },
+        {
+          "linkTypeRid": "ri.KagiKeySet.kagi-keyset-revocations.KagiRevocation",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "revocations",
+          "displayName": "Revocations",
+          "objectTypeApiName": "KagiRevocation"
+        },
+        {
+          "linkTypeRid": "ri.KagiKeySet.kagi-keyset-signing-requests.KagiSigningRequest",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "signingRequests",
+          "displayName": "SigningRequests",
+          "objectTypeApiName": "KagiSigningRequest"
+        }
+      ]
+    },
+    "KagiEpoch": {
+      "objectType": {
+        "apiName": "KagiEpoch",
+        "description": "One admitted keyset event (genesis, rotate, revoke, recover or govern). `head` is the SHA-256 of the event line.",
+        "displayName": "Kagi Epoch",
+        "pluralDisplayName": "",
+        "primaryKey": "head",
+        "titleProperty": "operation",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "head": {
+            "displayName": "Head",
+            "rid": "ri.KagiEpoch.head",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "genesis": {
+            "displayName": "Genesis",
+            "rid": "ri.KagiEpoch.genesis",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "epoch": {
+            "displayName": "Epoch",
+            "rid": "ri.KagiEpoch.epoch",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "operation": {
+            "displayName": "Operation",
+            "rid": "ri.KagiEpoch.operation",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "parent": {
+            "displayName": "Parent",
+            "rid": "ri.KagiEpoch.parent",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "author": {
+            "displayName": "Author",
+            "rid": "ri.KagiEpoch.author",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "policyDigest": {
+            "displayName": "PolicyDigest",
+            "rid": "ri.KagiEpoch.policyDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "threshold": {
+            "displayName": "Threshold",
+            "rid": "ri.KagiEpoch.threshold",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "eventLine": {
+            "displayName": "EventLine",
+            "rid": "ri.KagiEpoch.eventLine",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.KagiEpoch",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.KagiKeySet.kagi-keyset-epochs.KagiEpoch",
+          "status": "ACTIVE",
+          "apiName": "keySet",
+          "displayName": "KeySet",
+          "objectTypeApiName": "KagiKeySet",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "genesis"
+        },
+        {
+          "linkTypeRid": "ri.KagiEpoch.kagi-epoch-management-slots.KagiManagementSlot",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "managementSlots",
+          "displayName": "ManagementSlots",
+          "objectTypeApiName": "KagiManagementSlot"
+        }
+      ]
+    },
+    "KagiManagementSlot": {
+      "objectType": {
+        "apiName": "KagiManagementSlot",
+        "description": "One of the three guardian public-key slots an epoch sets. An unused slot is all zero. Individual multisignature, not threshold cryptography.",
+        "displayName": "Kagi Management Slot",
+        "pluralDisplayName": "",
+        "primaryKey": "slotKey",
+        "titleProperty": "slotKey",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "slotKey": {
+            "displayName": "SlotKey",
+            "rid": "ri.KagiManagementSlot.slotKey",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "head": {
+            "displayName": "Head",
+            "rid": "ri.KagiManagementSlot.head",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "slot": {
+            "displayName": "Slot",
+            "rid": "ri.KagiManagementSlot.slot",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "publicKey": {
+            "displayName": "PublicKey",
+            "rid": "ri.KagiManagementSlot.publicKey",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "active": {
+            "displayName": "Active",
+            "rid": "ri.KagiManagementSlot.active",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.KagiManagementSlot",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.KagiEpoch.kagi-epoch-management-slots.KagiManagementSlot",
+          "status": "ACTIVE",
+          "apiName": "epoch",
+          "displayName": "Epoch",
+          "objectTypeApiName": "KagiEpoch",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "head"
+        }
+      ]
+    },
+    "KagiDelegatePolicy": {
+      "objectType": {
+        "apiName": "KagiDelegatePolicy",
+        "description": "A kagi.agent.policy.v1 line: one exact role, scope, audience, delegate, purpose and maximum TTL. `policyDigest` is what a keyset state pins.",
+        "displayName": "Kagi Delegate Policy",
+        "pluralDisplayName": "",
+        "primaryKey": "policyDigest",
+        "titleProperty": "purpose",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "policyDigest": {
+            "displayName": "PolicyDigest",
+            "rid": "ri.KagiDelegatePolicy.policyDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "role": {
+            "displayName": "Role",
+            "rid": "ri.KagiDelegatePolicy.role",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "scope": {
+            "displayName": "Scope",
+            "rid": "ri.KagiDelegatePolicy.scope",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "audience": {
+            "displayName": "Audience",
+            "rid": "ri.KagiDelegatePolicy.audience",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "delegate": {
+            "displayName": "Delegate",
+            "rid": "ri.KagiDelegatePolicy.delegate",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "purpose": {
+            "displayName": "Purpose",
+            "rid": "ri.KagiDelegatePolicy.purpose",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "maxTtlMs": {
+            "displayName": "MaxTtlMs",
+            "rid": "ri.KagiDelegatePolicy.maxTtlMs",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "policyLine": {
+            "displayName": "PolicyLine",
+            "rid": "ri.KagiDelegatePolicy.policyLine",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.KagiDelegatePolicy",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.KagiDelegatePolicy.kagi-policy-signing-requests.KagiSigningRequest",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "signingRequests",
+          "displayName": "SigningRequests",
+          "objectTypeApiName": "KagiSigningRequest"
+        }
+      ]
+    },
+    "KagiSigningRequest": {
+      "objectType": {
+        "apiName": "KagiSigningRequest",
+        "description": "A delegated permit the host checked and admitted (kg-permit-problem returned no problem). Admission advances the host replay sequence. It is not a signature: this ontology never signs.",
+        "displayName": "Kagi Signing Request",
+        "pluralDisplayName": "",
+        "primaryKey": "permitDigest",
+        "titleProperty": "purpose",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "permitDigest": {
+            "displayName": "PermitDigest",
+            "rid": "ri.KagiSigningRequest.permitDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "keysetGenesis": {
+            "displayName": "KeysetGenesis",
+            "rid": "ri.KagiSigningRequest.keysetGenesis",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "head": {
+            "displayName": "Head",
+            "rid": "ri.KagiSigningRequest.head",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "epoch": {
+            "displayName": "Epoch",
+            "rid": "ri.KagiSigningRequest.epoch",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "policyDigest": {
+            "displayName": "PolicyDigest",
+            "rid": "ri.KagiSigningRequest.policyDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "purpose": {
+            "displayName": "Purpose",
+            "rid": "ri.KagiSigningRequest.purpose",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "scope": {
+            "displayName": "Scope",
+            "rid": "ri.KagiSigningRequest.scope",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "audience": {
+            "displayName": "Audience",
+            "rid": "ri.KagiSigningRequest.audience",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "bodyDigest": {
+            "displayName": "BodyDigest",
+            "rid": "ri.KagiSigningRequest.bodyDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "parent": {
+            "displayName": "Parent",
+            "rid": "ri.KagiSigningRequest.parent",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "fence": {
+            "displayName": "Fence",
+            "rid": "ri.KagiSigningRequest.fence",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "long"
+            },
+            "typeClasses": []
+          },
+          "sequence": {
+            "displayName": "Sequence",
+            "rid": "ri.KagiSigningRequest.sequence",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "long"
+            },
+            "typeClasses": []
+          },
+          "issuedMs": {
+            "displayName": "IssuedMs",
+            "rid": "ri.KagiSigningRequest.issuedMs",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "long"
+            },
+            "typeClasses": []
+          },
+          "expiresMs": {
+            "displayName": "ExpiresMs",
+            "rid": "ri.KagiSigningRequest.expiresMs",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "long"
+            },
+            "typeClasses": []
+          },
+          "permitLine": {
+            "displayName": "PermitLine",
+            "rid": "ri.KagiSigningRequest.permitLine",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.KagiSigningRequest",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.KagiKeySet.kagi-keyset-signing-requests.KagiSigningRequest",
+          "status": "ACTIVE",
+          "apiName": "keySet",
+          "displayName": "KeySet",
+          "objectTypeApiName": "KagiKeySet",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "keysetGenesis"
+        },
+        {
+          "linkTypeRid": "ri.KagiDelegatePolicy.kagi-policy-signing-requests.KagiSigningRequest",
+          "status": "ACTIVE",
+          "apiName": "policy",
+          "displayName": "Policy",
+          "objectTypeApiName": "KagiDelegatePolicy",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "policyDigest"
+        }
+      ]
+    },
+    "KagiRevocation": {
+      "objectType": {
+        "apiName": "KagiRevocation",
+        "description": "An admitted revoke event. A revoked keyset signs nothing until a recover event with a different author is admitted.",
+        "displayName": "Kagi Revocation",
+        "pluralDisplayName": "",
+        "primaryKey": "head",
+        "titleProperty": "head",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "head": {
+            "displayName": "Head",
+            "rid": "ri.KagiRevocation.head",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "genesis": {
+            "displayName": "Genesis",
+            "rid": "ri.KagiRevocation.genesis",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "epoch": {
+            "displayName": "Epoch",
+            "rid": "ri.KagiRevocation.epoch",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "author": {
+            "displayName": "Author",
+            "rid": "ri.KagiRevocation.author",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.KagiRevocation",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.KagiKeySet.kagi-keyset-revocations.KagiRevocation",
+          "status": "ACTIVE",
+          "apiName": "keySet",
+          "displayName": "KeySet",
+          "objectTypeApiName": "KagiKeySet",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "genesis"
+        }
+      ]
+    }
+  },
+  "queryTypes": {},
+  "actionTypes": {
+    "admit-keyset-event": {
+      "rid": "ri.action.admit-keyset-event",
+      "apiName": "admit-keyset-event",
+      "displayName": "Admit keyset event",
+      "description": "kg-keyset-problem / kg-apply. Admit a genesis, rotate, recover or govern event on the host's current state of that keyset. Refused events change nothing.",
+      "parameters": {
+        "trustedGenesis": {
+          "displayName": "Trusted genesis pin",
+          "description": "The independently pinned SHA-256 of the genesis event (operator/installer input). Must match the keyset's pin after genesis.",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "event": {
+          "displayName": "Event",
+          "description": "The exact kagi.keyset.event.v1 line.",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "managementSignatures": {
+          "displayName": "Management signatures",
+          "description": "Three 128-hex Ed25519 slots over kagi.keyset.manage.v1 + event; all-zero for an absent slot.",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "authorProof": {
+          "displayName": "Author proof",
+          "description": "Ed25519 possession proof over kagi.keyset.author.v1 + event for genesis/rotate/recover; all zero for revoke/govern.",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "KagiKeySet"
+        },
+        {
+          "type": "createObject",
+          "objectTypeApiName": "KagiEpoch"
+        },
+        {
+          "type": "createObject",
+          "objectTypeApiName": "KagiManagementSlot"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "revoke-keyset": {
+      "rid": "ri.action.revoke-keyset",
+      "apiName": "revoke-keyset",
+      "displayName": "Revoke keyset",
+      "description": "kg-keyset-problem / kg-apply for a revoke event only. The author, policy and guardians stay unchanged; prior guardians must authorize.",
+      "parameters": {
+        "trustedGenesis": {
+          "displayName": "Trusted genesis pin",
+          "description": "The independently pinned SHA-256 of the genesis event (operator/installer input). Must match the keyset's pin after genesis.",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "event": {
+          "displayName": "Event",
+          "description": "The exact kagi.keyset.event.v1 line.",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "managementSignatures": {
+          "displayName": "Management signatures",
+          "description": "Three 128-hex Ed25519 slots over kagi.keyset.manage.v1 + event; all-zero for an absent slot.",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "authorProof": {
+          "displayName": "Author proof",
+          "description": "Ed25519 possession proof over kagi.keyset.author.v1 + event for genesis/rotate/recover; all zero for revoke/govern.",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "KagiKeySet"
+        },
+        {
+          "type": "createObject",
+          "objectTypeApiName": "KagiEpoch"
+        },
+        {
+          "type": "createObject",
+          "objectTypeApiName": "KagiManagementSlot"
+        },
+        {
+          "type": "createObject",
+          "objectTypeApiName": "KagiRevocation"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "register-delegate-policy": {
+      "rid": "ri.action.register-delegate-policy",
+      "apiName": "register-delegate-policy",
+      "displayName": "Register delegate policy",
+      "description": "kg-policy-problem. Record a policy line so a keyset state can pin its digest. Registration grants nothing by itself.",
+      "parameters": {
+        "policy": {
+          "displayName": "Policy",
+          "description": "The exact kagi.agent.policy.v1 line.",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "KagiDelegatePolicy"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "check-signing-request": {
+      "rid": "ri.action.check-signing-request",
+      "apiName": "check-signing-request",
+      "displayName": "Check signing request",
+      "description": "kg-permit-problem. Check a delegated permit against the keyset's verified state, its pinned policy and the host's clock, replay sequence, writer fence and parent head. Admission records the request and advances the sequence. It never signs.",
+      "parameters": {
+        "permit": {
+          "displayName": "Permit",
+          "description": "The exact kagi.agent.permit.v1 line.",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "delegateSignature": {
+          "displayName": "Delegate signature",
+          "description": "The delegate's 128-hex Ed25519 signature over the permit line.",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "KagiSigningRequest"
+        }
+      ],
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "ontology": {
+    "apiName": "itonami-kagi",
+    "rid": "ri.ontology.local.ontology.itonami-kagi",
+    "displayName": "kagi (dev-only)",
+    "description": ""
+  },
+  "valueTypes": {}
+}

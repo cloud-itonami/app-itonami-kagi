@@ -62,6 +62,15 @@ See [native format and evidence](docs/native-agent-signers.md),
 [agent sovereignty ADR](https://github.com/network-awai/network-awai-apex/pull/47),
 and [JUN-299](https://linear.app/kotobalabs/issue/JUN-299).
 
+## Dev-only OSDK ontology
+
+`osdk/` (owner decision 2026-12-08, JUN-1649) models keysets, epochs,
+management slots, delegate policies, signing requests and revocations as an
+OSDK ontology. It ships with a verify-only TypeScript mirror of the native
+signer rules, checked against the native gate vectors. It is development
+tooling only, not part of the native build, packaging or execution path. Run
+`pnpm install && pnpm run check` in `osdk/`. See AGENTS.md.
+
 ## Build and CDCI
 
 Use the pinned Amu selfhost-built compiler and reviewed SHA-256 / Ed25519

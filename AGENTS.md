@@ -30,3 +30,26 @@ matrix, security adoption, JVM suite, WebAuthn PRF and JVM lint.
 No replacement CI is claimed. The signer gate is a local native component
 gate; native x86_64 controller / CDCI qualification remains open. Retired
 tests do not become covered merely because native source exists.
+
+## Dev-only OSDK ontology (`osdk/`)
+
+Owner decision 2026-12-08 (JUN-1649), Jun's reply: "Dev-only ontology (a)".
+
+- `osdk/` is a dev-only OSDK ontology (`@osdk/maker`, pnpm, `.mts`) of the
+  native signer's public model: KagiKeySet, KagiEpoch, KagiManagementSlot,
+  KagiDelegatePolicy, KagiSigningRequest and KagiRevocation. Its actions are
+  admit-keyset-event, revoke-keyset, register-delegate-policy and
+  check-signing-request.
+- `osdk/rules.mts` mirrors `kotoba/kagi/agent_signer.kotoba` in TypeScript.
+  `osdk/rules.test.mts` replays the native gate's cases on the same public
+  vectors. It verifies only: it does no signing and holds no seeds, and the
+  funds role is out of scope. Where the mirror and the native code differ,
+  the native code is right; report the difference instead of changing the
+  native side to match.
+- It is outside the native build, packaging and execution path. `bin/kagi`,
+  `kotoba/`, `test/native/` and the native locks must not reference it, and
+  `osdk/ontology.test.mts` checks this. Nothing falls back from native to it.
+- A CI job for it, if one is added, is hosted tooling. Name it as such, and
+  don't make it a required check.
+- It does not relax the native-only rule above for the signer, custody, or
+  any runtime.
