@@ -11,16 +11,98 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace checkSigningRequest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    delegateSignature: {
-      description: "The delegate's 128-hex Ed25519 signature over the permit line.";
-      displayName: 'Delegate signature';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    permit: {
-      description: 'The exact kagi.agent.permit.v1 line.';
-      displayName: 'Permit';
+    genesis: {
+      displayName: 'Genesis';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    payloadDigest: {
+      displayName: 'PayloadDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requestedAt: {
+      displayName: 'RequestedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    requestedSlot: {
+      displayName: 'RequestedSlot';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    requestId: {
+      displayName: 'RequestId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    resolvedAt: {
+      displayName: 'ResolvedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    status: {
+      displayName: 'Status';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -28,23 +110,46 @@ export namespace checkSigningRequest {
   };
 
   /**
-   * kg-permit-problem. Check a delegated permit against the keyset's verified state, its pinned policy and the host's clock, replay sequence, writer fence and parent head. Admission records the request and advances the sequence. It never signs.
+   * Verify a pending signing request against current keyset state, management slot availability, and delegate policy constraints to determine approval or rejection.
    */
   export interface Params {
-    /**
-     * The delegate's 128-hex Ed25519 signature over the permit line.
-     */
-    readonly delegateSignature: ActionParam.PrimitiveType<'string'>;
-    /**
-     * The exact kagi.agent.permit.v1 line.
-     */
-    readonly permit: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly genesis?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly payloadDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly requestedSlot: ActionParam.PrimitiveType<'integer'>;
+
+    readonly requestId: ActionParam.PrimitiveType<'string'>;
+
+    readonly resolvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly status: ActionParam.PrimitiveType<'string'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * kg-permit-problem. Check a delegated permit against the keyset's verified state, its pinned policy and the host's clock, replay sequence, writer fence and parent head. Admission records the request and advances the sequence. It never signs.
+     * Verify a pending signing request against current keyset state, management slot availability, and delegate policy constraints to determine approval or rejection.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: checkSigningRequest.Params,
@@ -59,15 +164,34 @@ export namespace checkSigningRequest {
 }
 
 /**
- * kg-permit-problem. Check a delegated permit against the keyset's verified state, its pinned policy and the host's clock, replay sequence, writer fence and parent head. Admission records the request and advances the sequence. It never signs.
- * @param {ActionParam.PrimitiveType<"string">} delegateSignature The delegate's 128-hex Ed25519 signature over the permit line.
- * @param {ActionParam.PrimitiveType<"string">} permit The exact kagi.agent.permit.v1 line.
+ * Verify a pending signing request against current keyset state, management slot availability, and delegate policy constraints to determine approval or rejection.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} [genesis]
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} payloadDigest
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [requestedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} requestedSlot
+ * @param {ActionParam.PrimitiveType<"string">} requestId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [resolvedAt]
+ * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface checkSigningRequest extends ActionDefinition<checkSigningRequest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'checkSigningRequest';
-    description: "kg-permit-problem. Check a delegated permit against the keyset's verified state, its pinned policy and the host's clock, replay sequence, writer fence and parent head. Admission records the request and advances the sequence. It never signs.";
-    displayName: 'Check signing request';
+    description: 'Verify a pending signing request against current keyset state, management slot availability, and delegate policy constraints to determine approval or rejection.';
+    displayName: 'Check Signing Request';
     modifiedEntities: {
       KagiSigningRequest: {
         created: true;

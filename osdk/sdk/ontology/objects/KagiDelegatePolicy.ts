@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KagiSigningRequest } from './KagiSigningRequest.js';
+import type { KagiKeySet } from './KagiKeySet.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,61 +17,124 @@ import type {
 
 export namespace KagiDelegatePolicy {
   export type PropertyKeys =
-    'audience' | 'delegate' | 'maxTtlMs' | 'policyDigest' | 'policyLine' | 'purpose' | 'role' | 'scope';
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'delegatePublicKey'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'expiresAt'
+    | 'genesis'
+    | 'governanceStatus'
+    | 'maxEpochs'
+    | 'ontologyVerificationState'
+    | 'policyId'
+    | 'repositoryAnchorId'
+    | 'revoked'
+    | 'scope'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly signingRequests: KagiSigningRequest.ObjectSet;
+    readonly keySet: $SingleLinkAccessor<KagiKeySet>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Audience'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly audience: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Delegate'
+     *   display name: 'CreatedAt'
      */
-    readonly delegate: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxTtlMs'
+     *   display name: 'DelegatePublicKey'
      */
-    readonly maxTtlMs: $PropType['integer'] | undefined;
+    readonly delegatePublicKey: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyDigest'
+     *   display name: 'EgressPermitted'
      */
-    readonly policyDigest: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyLine'
+     *   display name: 'ExecutionMode'
      */
-    readonly policyLine: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Purpose'
+     *   display name: 'ExpiresAt'
      */
-    readonly purpose: $PropType['string'] | undefined;
+    readonly expiresAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Role'
+     *   display name: 'Genesis'
      */
-    readonly role: $PropType['string'] | undefined;
+    readonly genesis: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MaxEpochs'
+     */
+    readonly maxEpochs: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PolicyId'
+     */
+    readonly policyId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Revoked'
+     */
+    readonly revoked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'Scope'
      */
     readonly scope: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -93,16 +156,16 @@ export interface KagiDelegatePolicy extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KagiDelegatePolicy';
-  primaryKeyApiName: 'policyDigest';
+  primaryKeyApiName: 'policyId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KagiDelegatePolicy.ObjectSet;
     props: KagiDelegatePolicy.Props;
     linksType: KagiDelegatePolicy.Links;
     strictProps: KagiDelegatePolicy.StrictProps;
-    requiredProps: 'policyDigest';
+    requiredProps: 'policyId';
     apiName: 'KagiDelegatePolicy';
-    description: 'A kagi.agent.policy.v1 line: one exact role, scope, audience, delegate, purpose and maximum TTL. `policyDigest` is what a keyset state pins.';
+    description: 'A governance policy governing delegated signing sessions, distinct from node operator keys and financial authority.';
     displayName: 'Kagi Delegate Policy';
     icon: {
       type: 'blueprint';
@@ -110,67 +173,119 @@ export interface KagiDelegatePolicy extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      signingRequests: $ObjectMetadata.Link<KagiSigningRequest, true>;
+      keySet: $ObjectMetadata.Link<KagiKeySet, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'policyDigest';
+    primaryKeyApiName: 'policyId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Audience'
+       *   display name: 'CanonicalTargetId'
        */
-      audience: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Delegate'
+       *   display name: 'CreatedAt'
        */
-      delegate: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxTtlMs'
+       *   display name: 'DelegatePublicKey'
        */
-      maxTtlMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      delegatePublicKey: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyDigest'
+       *   display name: 'EgressPermitted'
        */
-      policyDigest: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyLine'
+       *   display name: 'ExecutionMode'
        */
-      policyLine: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Purpose'
+       *   display name: 'ExpiresAt'
        */
-      purpose: $PropertyDef<'string', 'nullable', 'single'>;
+      expiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Role'
+       *   display name: 'Genesis'
        */
-      role: $PropertyDef<'string', 'nullable', 'single'>;
+      genesis: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MaxEpochs'
+       */
+      maxEpochs: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PolicyId'
+       */
+      policyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Revoked'
+       */
+      revoked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'Scope'
        */
       scope: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KagiDelegatePolicy';
     status: 'ACTIVE';
-    titleProperty: 'purpose';
+    titleProperty: 'policyId';
     type: 'object';
     visibility: undefined;
   };
@@ -180,7 +295,7 @@ export const KagiDelegatePolicy = {
   type: 'object',
   apiName: 'KagiDelegatePolicy',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'policyDigest',
+  primaryKeyApiName: 'policyId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KagiDelegatePolicy',

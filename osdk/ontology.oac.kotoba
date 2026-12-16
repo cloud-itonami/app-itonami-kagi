@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kagi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kaginativesigner.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-kagi")
+  (:iri-base "https://itonami.cloud/ns/kagi-native-signer#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :kagi-native-signer/KagiKeySet
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kagi-native-signer/genesis)
+    (:required [:kagi-native-signer/genesis :kagi-native-signer/head :kagi-native-signer/epoch :kagi-native-signer/status :kagi-native-signer/author :kagi-native-signer/policyDigest :kagi-native-signer/guardians])
+    (:invariant "The genesis digest is set exactly once at the first admitted event and never changes; all subsequent epochs must chain from this pin.")
+    (:meaning "Immutable anchor"))
+
+  (class :kagi-native-signer/KagiEpoch
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kagi-native-signer/head)
+    (:required [:kagi-native-signer/head :kagi-native-signer/parentHead :kagi-native-signer/epochNumber :kagi-native-signer/eventType :kagi-native-signer/timestamp :kagi-native-signer/writerFence :kagi-native-signer/signature :kagi-native-signer/genesis])
+    (:invariant "Each epoch's parentHead must match the previous epoch's head digest; any break in the chain invalidates all subsequent epochs.")
+    (:meaning "Sequential validation"))
+
+  (class :kagi-native-signer/KagiManagementSlot
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kagi-native-signer/slotId)
+    (:required [:kagi-native-signer/slotId :kagi-native-signer/publicKey :kagi-native-signer/rotationCount :kagi-native-signer/lastRotationEpoch :kagi-native-signer/active :kagi-native-signer/genesis])
+    (:invariant "Each of the three Ed25519 management slots maintains independent rotation history; compromise of one slot does not invalidate the others.")
+    (:meaning "Independent authority boundary"))
+
+  (class :kagi-native-signer/KagiDelegatePolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kagi-native-signer/policyId)
+    (:required [:kagi-native-signer/policyId :kagi-native-signer/delegatePublicKey :kagi-native-signer/scope :kagi-native-signer/maxEpochs :kagi-native-signer/expiresAt :kagi-native-signer/revoked :kagi-native-signer/genesis])
+    (:invariant "A delegate policy may only authorize actions within its declared scope and epoch limit; any request exceeding these bounds must be rejected.")
+    (:meaning "Least-privilege delegation"))
+
+  (class :kagi-native-signer/KagiRevocation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kagi-native-signer/revocationId)
+    (:required [:kagi-native-signer/revocationId :kagi-native-signer/targetType :kagi-native-signer/targetId :kagi-native-signer/reason :kagi-native-signer/timestamp :kagi-native-signer/confirmed :kagi-native-signer/head])
+    (:invariant "No revocation takes effect until confirmed by at least the keyset's declared guardian threshold; partial confirmations remain pending.")
+    (:meaning "Governance quorum"))
+
+  (class :kagi-native-signer/KagiSigningRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kagi-native-signer/requestId)
+    (:required [:kagi-native-signer/requestId :kagi-native-signer/payloadDigest :kagi-native-signer/requestedSlot :kagi-native-signer/status :kagi-native-signer/requestedAt :kagi-native-signer/resolvedAt :kagi-native-signer/genesis])
+    (:invariant "Clock, replay sequence, writer fence, and parent head are provided exclusively by the host engine and never accepted from action parameters")
+    (:meaning "Trusted input isolation"))
+
+  (relation :kagi-native-signer/keySetHasEpoch
+    (:from :kagi-native-signer/KagiKeySet)
+    (:to :kagi-native-signer/KagiEpoch)
+    (:foreign-key :kagi-native-signer/genesis))
+
+  (relation :kagi-native-signer/keySetHasManagementSlot
+    (:from :kagi-native-signer/KagiKeySet)
+    (:to :kagi-native-signer/KagiManagementSlot)
+    (:foreign-key :kagi-native-signer/genesis))
+
+  (relation :kagi-native-signer/keySetHasDelegatePolicy
+    (:from :kagi-native-signer/KagiKeySet)
+    (:to :kagi-native-signer/KagiDelegatePolicy)
+    (:foreign-key :kagi-native-signer/genesis))
+
+  (relation :kagi-native-signer/epochHasRevocation
+    (:from :kagi-native-signer/KagiEpoch)
+    (:to :kagi-native-signer/KagiRevocation)
+    (:foreign-key :kagi-native-signer/head))
+
+  (relation :kagi-native-signer/keySetHasSigningRequest
+    (:from :kagi-native-signer/KagiKeySet)
+    (:to :kagi-native-signer/KagiSigningRequest)
+    (:foreign-key :kagi-native-signer/genesis))
+
+  (cross-relation :kagi-native-signer/kagiNativeSignerToRepositoryAnchor
+    (:from :kagi-native-signer/KagiKeySet)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kagi-native-signer/repositoryAnchorId))
+
+  (cross-relation :kagi-native-signer/kagiNativeSignerToCanonicalParent
+    (:from :kagi-native-signer/KagiKeySet)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kagi-native-signer/canonicalTargetId))
+
+  (action :kagi-native-signer/admit-keyset-event
+    (:target :kagi-native-signer/KagiEpoch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Admit a new keyset event (genesis, rotate, revoke, recover, or govern) into the immutable event chain, verifying parent head, writer fence, and replay sequence against host-provide"))
+
+  (action :kagi-native-signer/register-delegate-policy
+    (:target :kagi-native-signer/KagiDelegatePolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new delegate policy for a keyset, binding a delegated Ed25519 public key to a defined scope and epoch limit under current management policy."))
+
+  (action :kagi-native-signer/revoke-keyset
+    (:target :kagi-native-signer/KagiRevocation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create an explicit revocation event targeting a keyset, requiring threshold guardian confirmation before taking effect."))
+
+  (action :kagi-native-signer/check-signing-request
+    (:target :kagi-native-signer/KagiSigningRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verify a pending signing request against current keyset state, management slot availability, and delegate policy constraints to determine approval or rejection."))
+
+  (action :kagi-native-signer/rotate-management-slot
+    (:target :kagi-native-signer/KagiManagementSlot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate an explicit author rotation for a management slot, incrementing the rotation count and updating the active public key."))
+
+)

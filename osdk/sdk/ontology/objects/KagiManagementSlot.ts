@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KagiEpoch } from './KagiEpoch.js';
+import type { KagiKeySet } from './KagiKeySet.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,10 +16,25 @@ import type {
 } from '@osdk/client';
 
 export namespace KagiManagementSlot {
-  export type PropertyKeys = 'active' | 'head' | 'publicKey' | 'slot' | 'slotKey';
+  export type PropertyKeys =
+    | 'active'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'genesis'
+    | 'governanceStatus'
+    | 'lastRotationEpoch'
+    | 'ontologyVerificationState'
+    | 'publicKey'
+    | 'repositoryAnchorId'
+    | 'rotationCount'
+    | 'slotId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly epoch: $SingleLinkAccessor<KagiEpoch>;
+    readonly keySet: $SingleLinkAccessor<KagiKeySet>;
   }
 
   export interface Props {
@@ -32,9 +47,51 @@ export namespace KagiManagementSlot {
     /**
      *   property status: active
      *
-     *   display name: 'Head'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly head: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Genesis'
+     */
+    readonly genesis: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastRotationEpoch'
+     */
+    readonly lastRotationEpoch: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +101,33 @@ export namespace KagiManagementSlot {
     /**
      *   property status: active
      *
-     *   display name: 'Slot'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly slot: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotKey'
+     *   display name: 'RotationCount'
      */
-    readonly slotKey: $PropType['string'];
+    readonly rotationCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SlotId'
+     */
+    readonly slotId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -74,16 +149,16 @@ export interface KagiManagementSlot extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KagiManagementSlot';
-  primaryKeyApiName: 'slotKey';
+  primaryKeyApiName: 'slotId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KagiManagementSlot.ObjectSet;
     props: KagiManagementSlot.Props;
     linksType: KagiManagementSlot.Links;
     strictProps: KagiManagementSlot.StrictProps;
-    requiredProps: 'slotKey';
+    requiredProps: 'slotId';
     apiName: 'KagiManagementSlot';
-    description: 'One of the three guardian public-key slots an epoch sets. An unused slot is all zero. Individual multisignature, not threshold cryptography.';
+    description: 'One of up to three independent Ed25519 management signing slots within a keyset, each with its own rotation history.';
     displayName: 'Kagi Management Slot';
     icon: {
       type: 'blueprint';
@@ -91,13 +166,17 @@ export interface KagiManagementSlot extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      epoch: $ObjectMetadata.Link<KagiEpoch, false>;
+      keySet: $ObjectMetadata.Link<KagiKeySet, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'slotKey';
+    primaryKeyApiName: 'slotId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -109,9 +188,51 @@ export interface KagiManagementSlot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Head'
+       *   display name: 'CanonicalTargetId'
        */
-      head: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Genesis'
+       */
+      genesis: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastRotationEpoch'
+       */
+      lastRotationEpoch: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -121,19 +242,37 @@ export interface KagiManagementSlot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Slot'
+       *   display name: 'RepositoryAnchorId'
        */
-      slot: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotKey'
+       *   display name: 'RotationCount'
        */
-      slotKey: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rotationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SlotId'
+       */
+      slotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KagiManagementSlot';
     status: 'ACTIVE';
-    titleProperty: 'slotKey';
+    titleProperty: 'slotId';
     type: 'object';
     visibility: undefined;
   };
@@ -143,7 +282,7 @@ export const KagiManagementSlot = {
   type: 'object',
   apiName: 'KagiManagementSlot',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'slotKey',
+  primaryKeyApiName: 'slotId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KagiManagementSlot',

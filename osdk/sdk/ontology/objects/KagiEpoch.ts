@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KagiKeySet } from './KagiKeySet.js';
-import type { KagiManagementSlot } from './KagiManagementSlot.js';
+import type { KagiRevocation } from './KagiRevocation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +18,66 @@ import type {
 
 export namespace KagiEpoch {
   export type PropertyKeys =
-    'author' | 'epoch' | 'eventLine' | 'genesis' | 'head' | 'operation' | 'parent' | 'policyDigest' | 'threshold';
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'epochNumber'
+    | 'eventType'
+    | 'executionMode'
+    | 'genesis'
+    | 'governanceStatus'
+    | 'head'
+    | 'ontologyVerificationState'
+    | 'parentHead'
+    | 'repositoryAnchorId'
+    | 'signature'
+    | 'timestamp'
+    | 'updatedAt'
+    | 'validationDigest'
+    | 'writerFence';
 
   export interface Links {
     readonly keySet: $SingleLinkAccessor<KagiKeySet>;
-    readonly managementSlots: KagiManagementSlot.ObjectSet;
+    readonly revocations: KagiRevocation.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Author'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly author: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Epoch'
+     *   display name: 'CreatedAt'
      */
-    readonly epoch: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EventLine'
+     *   display name: 'EgressPermitted'
      */
-    readonly eventLine: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EpochNumber'
+     */
+    readonly epochNumber: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EventType'
+     */
+    readonly eventType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,33 +87,63 @@ export namespace KagiEpoch {
     /**
      *   property status: active
      *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Head'
      */
     readonly head: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Operation'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operation: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Parent'
+     *   display name: 'ParentHead'
      */
-    readonly parent: $PropType['string'] | undefined;
+    readonly parentHead: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyDigest'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly policyDigest: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Threshold'
+     *   display name: 'Signature'
      */
-    readonly threshold: $PropType['integer'] | undefined;
+    readonly signature: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Timestamp'
+     */
+    readonly timestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WriterFence'
+     */
+    readonly writerFence: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -110,7 +174,7 @@ export interface KagiEpoch extends $ObjectTypeDefinition {
     strictProps: KagiEpoch.StrictProps;
     requiredProps: 'head';
     apiName: 'KagiEpoch';
-    description: 'One admitted keyset event (genesis, rotate, revoke, recover or govern). `head` is the SHA-256 of the event line.';
+    description: 'One admitted keyset event (genesis, rotate, revoke, recover, or govern) forming the immutable event chain for a keyset.';
     displayName: 'Kagi Epoch';
     icon: {
       type: 'blueprint';
@@ -118,11 +182,15 @@ export interface KagiEpoch extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
       keySet: $ObjectMetadata.Link<KagiKeySet, false>;
-      managementSlots: $ObjectMetadata.Link<KagiManagementSlot, true>;
+      revocations: $ObjectMetadata.Link<KagiRevocation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'head';
@@ -131,21 +199,39 @@ export interface KagiEpoch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Author'
+       *   display name: 'CanonicalTargetId'
        */
-      author: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Epoch'
+       *   display name: 'CreatedAt'
        */
-      epoch: $PropertyDef<'integer', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EventLine'
+       *   display name: 'EgressPermitted'
        */
-      eventLine: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EpochNumber'
+       */
+      epochNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EventType'
+       */
+      eventType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -155,37 +241,67 @@ export interface KagiEpoch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Head'
        */
       head: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Operation'
+       *   display name: 'OntologyVerificationState'
        */
-      operation: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Parent'
+       *   display name: 'ParentHead'
        */
-      parent: $PropertyDef<'string', 'nullable', 'single'>;
+      parentHead: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyDigest'
+       *   display name: 'RepositoryAnchorId'
        */
-      policyDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Threshold'
+       *   display name: 'Signature'
        */
-      threshold: $PropertyDef<'integer', 'nullable', 'single'>;
+      signature: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Timestamp'
+       */
+      timestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WriterFence'
+       */
+      writerFence: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.KagiEpoch';
     status: 'ACTIVE';
-    titleProperty: 'operation';
+    titleProperty: 'head';
     type: 'object';
     visibility: undefined;
   };

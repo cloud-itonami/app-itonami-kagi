@@ -1,16 +1,24 @@
-export { admitKeysetEvent, checkSigningRequest, registerDelegatePolicy, revokeKeyset } from './ontology/actions.js';
+export {
+  admitKeysetEvent,
+  checkSigningRequest,
+  registerDelegatePolicy,
+  revokeKeyset,
+  rotateManagementSlot,
+} from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
-export {} from './ontology/interfaces.js';
+export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
+  RepositoryAnchor,
   KagiDelegatePolicy,
   KagiEpoch,
   KagiKeySet,
   KagiManagementSlot,
   KagiRevocation,
   KagiSigningRequest,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

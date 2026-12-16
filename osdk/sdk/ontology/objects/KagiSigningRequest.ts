@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KagiKeySet } from './KagiKeySet.js';
-import type { KagiDelegatePolicy } from './KagiDelegatePolicy.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,118 +17,124 @@ import type {
 
 export namespace KagiSigningRequest {
   export type PropertyKeys =
-    | 'audience'
-    | 'bodyDigest'
-    | 'epoch'
-    | 'expiresMs'
-    | 'fence'
-    | 'head'
-    | 'issuedMs'
-    | 'keysetGenesis'
-    | 'parent'
-    | 'permitDigest'
-    | 'permitLine'
-    | 'policyDigest'
-    | 'purpose'
-    | 'scope'
-    | 'sequence';
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'genesis'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'payloadDigest'
+    | 'repositoryAnchorId'
+    | 'requestedAt'
+    | 'requestedSlot'
+    | 'requestId'
+    | 'resolvedAt'
+    | 'status'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
     readonly keySet: $SingleLinkAccessor<KagiKeySet>;
-    readonly policy: $SingleLinkAccessor<KagiDelegatePolicy>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Audience'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly audience: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BodyDigest'
+     *   display name: 'CreatedAt'
      */
-    readonly bodyDigest: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Epoch'
+     *   display name: 'EgressPermitted'
      */
-    readonly epoch: $PropType['integer'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExpiresMs'
+     *   display name: 'ExecutionMode'
      */
-    readonly expiresMs: $PropType['long'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Fence'
+     *   display name: 'Genesis'
      */
-    readonly fence: $PropType['long'] | undefined;
+    readonly genesis: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Head'
+     *   display name: 'GovernanceStatus'
      */
-    readonly head: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedMs'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuedMs: $PropType['long'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KeysetGenesis'
+     *   display name: 'PayloadDigest'
      */
-    readonly keysetGenesis: $PropType['string'] | undefined;
+    readonly payloadDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Parent'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly parent: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitDigest'
+     *   display name: 'RequestedAt'
      */
-    readonly permitDigest: $PropType['string'];
+    readonly requestedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitLine'
+     *   display name: 'RequestedSlot'
      */
-    readonly permitLine: $PropType['string'] | undefined;
+    readonly requestedSlot: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyDigest'
+     *   display name: 'RequestId'
      */
-    readonly policyDigest: $PropType['string'] | undefined;
+    readonly requestId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Purpose'
+     *   display name: 'ResolvedAt'
      */
-    readonly purpose: $PropType['string'] | undefined;
+    readonly resolvedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Scope'
+     *   display name: 'Status'
      */
-    readonly scope: $PropType['string'] | undefined;
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Sequence'
+     *   display name: 'UpdatedAt'
      */
-    readonly sequence: $PropType['long'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -151,16 +156,16 @@ export interface KagiSigningRequest extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KagiSigningRequest';
-  primaryKeyApiName: 'permitDigest';
+  primaryKeyApiName: 'requestId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KagiSigningRequest.ObjectSet;
     props: KagiSigningRequest.Props;
     linksType: KagiSigningRequest.Links;
     strictProps: KagiSigningRequest.StrictProps;
-    requiredProps: 'permitDigest';
+    requiredProps: 'requestId';
     apiName: 'KagiSigningRequest';
-    description: 'A delegated permit the host checked and admitted (kg-permit-problem returned no problem). Admission advances the host replay sequence. It is not a signature: this ontology never signs.';
+    description: 'A request for the native signer to produce a cryptographic signature over a given payload, verified against current keyset state.';
     displayName: 'Kagi Signing Request';
     icon: {
       type: 'blueprint';
@@ -168,110 +173,119 @@ export interface KagiSigningRequest extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
       keySet: $ObjectMetadata.Link<KagiKeySet, false>;
-      policy: $ObjectMetadata.Link<KagiDelegatePolicy, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'permitDigest';
+    primaryKeyApiName: 'requestId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Audience'
+       *   display name: 'CanonicalTargetId'
        */
-      audience: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BodyDigest'
+       *   display name: 'CreatedAt'
        */
-      bodyDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Epoch'
+       *   display name: 'EgressPermitted'
        */
-      epoch: $PropertyDef<'integer', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExpiresMs'
+       *   display name: 'ExecutionMode'
        */
-      expiresMs: $PropertyDef<'long', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Fence'
+       *   display name: 'Genesis'
        */
-      fence: $PropertyDef<'long', 'nullable', 'single'>;
+      genesis: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Head'
+       *   display name: 'GovernanceStatus'
        */
-      head: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedMs'
+       *   display name: 'OntologyVerificationState'
        */
-      issuedMs: $PropertyDef<'long', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KeysetGenesis'
+       *   display name: 'PayloadDigest'
        */
-      keysetGenesis: $PropertyDef<'string', 'nullable', 'single'>;
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Parent'
+       *   display name: 'RepositoryAnchorId'
        */
-      parent: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitDigest'
+       *   display name: 'RequestedAt'
        */
-      permitDigest: $PropertyDef<'string', 'non-nullable', 'single'>;
+      requestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitLine'
+       *   display name: 'RequestedSlot'
        */
-      permitLine: $PropertyDef<'string', 'nullable', 'single'>;
+      requestedSlot: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyDigest'
+       *   display name: 'RequestId'
        */
-      policyDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      requestId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Purpose'
+       *   display name: 'ResolvedAt'
        */
-      purpose: $PropertyDef<'string', 'nullable', 'single'>;
+      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Scope'
+       *   display name: 'Status'
        */
-      scope: $PropertyDef<'string', 'nullable', 'single'>;
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Sequence'
+       *   display name: 'UpdatedAt'
        */
-      sequence: $PropertyDef<'long', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KagiSigningRequest';
     status: 'ACTIVE';
-    titleProperty: 'purpose';
+    titleProperty: 'requestId';
     type: 'object';
     visibility: undefined;
   };
@@ -281,7 +295,7 @@ export const KagiSigningRequest = {
   type: 'object',
   apiName: 'KagiSigningRequest',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'permitDigest',
+  primaryKeyApiName: 'requestId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KagiSigningRequest',

@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kagi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKagi",
+  "ontologySha256": "5073661639cc3acdc875e30148d7a3d16fb5c2cf363bc34491715b585b30581f",
+  "ontologyMetadataSha256": "41ed44d29555e20134aa9d76d010459a9192f87018a5e0fb9d45c907c12a6944",
+  "sdkTreeSha256": "9463ace817dd15641fc85c70779c5ff09d32b3051f7dcd5400cabbbde65f5320",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "63087ddf699dfbdad7432a7b5d082968929cf46f86428cbe82e334fa0860c8e4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7cdcc39bd58eb5b48f3181921743848d09987a44f72df36ebdb50a4d9171e3bc"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b256729b8cc704b7dca2a6c5516bbac6b398cf705f48dfa04a1a2f7b40971a57"
+    },
+    {
+      "path": "sdk/ontology/actions/admitKeysetEvent.ts",
+      "sha256": "d8449c157284ce72ac001409d8311a83b3a88c66488dc252dcc277ff67321507"
+    },
+    {
+      "path": "sdk/ontology/actions/checkSigningRequest.ts",
+      "sha256": "d6cefe4930efd1e4ca66b859ea0b8f22fc4f16d075f51375b07d695781cc8aec"
+    },
+    {
+      "path": "sdk/ontology/actions/registerDelegatePolicy.ts",
+      "sha256": "eff65e7cf49554922ecbe1c00ca40f9ef00b4edc9e8e22d12c7f1f7cc7587c09"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeKeyset.ts",
+      "sha256": "422ea8834c0e908ab74b656e6c7935660bc02cdcb6d48e6fbf3fae8f9f409ce8"
+    },
+    {
+      "path": "sdk/ontology/actions/rotateManagementSlot.ts",
+      "sha256": "162a77e340a7d119460b0b88bb2d1a24edeca885a0c861d73b0d3bfc0f060e9d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "90ea9c0bbc74c2d02bd4df116ff1930691530dc9b04c7261a3371a9472f4fb67"
+    },
+    {
+      "path": "sdk/ontology/objects/KagiDelegatePolicy.ts",
+      "sha256": "e2919b463d6bf5a0f29324386a7f7ae19d4947ce9ef1bee892f1af44512148c0"
+    },
+    {
+      "path": "sdk/ontology/objects/KagiEpoch.ts",
+      "sha256": "ef768d3bba87f044c6e3a73d6cf463e46dd53441bd4b5b082bf2d66c8f8289bb"
+    },
+    {
+      "path": "sdk/ontology/objects/KagiKeySet.ts",
+      "sha256": "13e89e0a68e3208e6fb73f85c4a9f13bc4523d0eac8884ab603114de22ea53f1"
+    },
+    {
+      "path": "sdk/ontology/objects/KagiManagementSlot.ts",
+      "sha256": "4c96bc297709eb050d3247309bd664e11f9029d0be602e6e742a2ff33f6e04f8"
+    },
+    {
+      "path": "sdk/ontology/objects/KagiRevocation.ts",
+      "sha256": "4331de59fc9fab71cdf42ae93fd4e1087e2f8dbba818a79f4ca419ea73230d7b"
+    },
+    {
+      "path": "sdk/ontology/objects/KagiSigningRequest.ts",
+      "sha256": "4640d250b84c62cfa0b0bd6cedcbcff9c9012c6e7dafe5ff306a5bf940dab14d"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "c2c9dcb66adc41c2e957e0282571dd57a5b15b6e2a053135ec83e49a296cca07"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "cdd4ea120400df3ff4f63856cd8add73acf46ed5fdec3d15adc46ed8659ab4e8"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

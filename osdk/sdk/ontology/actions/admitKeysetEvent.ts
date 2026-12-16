@@ -11,62 +11,153 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace admitKeysetEvent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    authorProof: {
-      description: 'Ed25519 possession proof over kagi.keyset.author.v1 + event for genesis/rotate/recover; all zero for revoke/govern.';
-      displayName: 'Author proof';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    epochNumber: {
+      displayName: 'EpochNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    eventType: {
+      displayName: 'EventType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    event: {
-      description: 'The exact kagi.keyset.event.v1 line.';
-      displayName: 'Event';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    managementSignatures: {
-      description: 'Three 128-hex Ed25519 slots over kagi.keyset.manage.v1 + event; all-zero for an absent slot.';
-      displayName: 'Management signatures';
+    genesis: {
+      displayName: 'Genesis';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    trustedGenesis: {
-      description: "The independently pinned SHA-256 of the genesis event (operator/installer input). Must match the keyset's pin after genesis.";
-      displayName: 'Trusted genesis pin';
+    head: {
+      displayName: 'Head';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    parentHead: {
+      displayName: 'ParentHead';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signature: {
+      displayName: 'Signature';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    timestamp: {
+      displayName: 'Timestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    writerFence: {
+      displayName: 'WriterFence';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
   };
 
   /**
-   * kg-keyset-problem / kg-apply. Admit a genesis, rotate, recover or govern event on the host's current state of that keyset. Refused events change nothing.
+   * Admit a new keyset event (genesis, rotate, revoke, recover, or govern) into the immutable event chain, verifying parent head, writer fence, and replay sequence against host-provide
    */
   export interface Params {
-    /**
-     * Ed25519 possession proof over kagi.keyset.author.v1 + event for genesis/rotate/recover; all zero for revoke/govern.
-     */
-    readonly authorProof: ActionParam.PrimitiveType<'string'>;
-    /**
-     * The exact kagi.keyset.event.v1 line.
-     */
-    readonly event: ActionParam.PrimitiveType<'string'>;
-    /**
-     * Three 128-hex Ed25519 slots over kagi.keyset.manage.v1 + event; all-zero for an absent slot.
-     */
-    readonly managementSignatures: ActionParam.PrimitiveType<'string'>;
-    /**
-     * The independently pinned SHA-256 of the genesis event (operator/installer input). Must match the keyset's pin after genesis.
-     */
-    readonly trustedGenesis: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly epochNumber: ActionParam.PrimitiveType<'integer'>;
+
+    readonly eventType: ActionParam.PrimitiveType<'string'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly genesis?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly head: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly parentHead: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signature?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly timestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly writerFence?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * kg-keyset-problem / kg-apply. Admit a genesis, rotate, recover or govern event on the host's current state of that keyset. Refused events change nothing.
+     * Admit a new keyset event (genesis, rotate, revoke, recover, or govern) into the immutable event chain, verifying parent head, writer fence, and replay sequence against host-provide
      */
     applyAction<OP extends ApplyActionOptions>(
       args: admitKeysetEvent.Params,
@@ -81,27 +172,37 @@ export namespace admitKeysetEvent {
 }
 
 /**
- * kg-keyset-problem / kg-apply. Admit a genesis, rotate, recover or govern event on the host's current state of that keyset. Refused events change nothing.
- * @param {ActionParam.PrimitiveType<"string">} authorProof Ed25519 possession proof over kagi.keyset.author.v1 + event for genesis/rotate/recover; all zero for revoke/govern.
- * @param {ActionParam.PrimitiveType<"string">} event The exact kagi.keyset.event.v1 line.
- * @param {ActionParam.PrimitiveType<"string">} managementSignatures Three 128-hex Ed25519 slots over kagi.keyset.manage.v1 + event; all-zero for an absent slot.
- * @param {ActionParam.PrimitiveType<"string">} trustedGenesis The independently pinned SHA-256 of the genesis event (operator/installer input). Must match the keyset's pin after genesis.
+ * Admit a new keyset event (genesis, rotate, revoke, recover, or govern) into the immutable event chain, verifying parent head, writer fence, and replay sequence against host-provide
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"integer">} epochNumber
+ * @param {ActionParam.PrimitiveType<"string">} eventType
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} [genesis]
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} head
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} parentHead
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [signature]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [timestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} [writerFence]
  */
 export interface admitKeysetEvent extends ActionDefinition<admitKeysetEvent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'admitKeysetEvent';
-    description: "kg-keyset-problem / kg-apply. Admit a genesis, rotate, recover or govern event on the host's current state of that keyset. Refused events change nothing.";
-    displayName: 'Admit keyset event';
+    description: 'Admit a new keyset event (genesis, rotate, revoke, recover, or govern) into the immutable event chain, verifying parent head, writer fence, and replay sequence against host-provide';
+    displayName: 'Admit Keyset Event';
     modifiedEntities: {
-      KagiKeySet: {
-        created: true;
-        modified: false;
-      };
       KagiEpoch: {
-        created: true;
-        modified: false;
-      };
-      KagiManagementSlot: {
         created: true;
         modified: false;
       };
