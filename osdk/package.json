@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.18 <25"
+    "node": ">=24.7"
   },
   "description": "Palantir Foundry OSDK & Kotoba OaC package for cloud-itonami/app-itonami-kagi (Kagi Native Agent Signing Authority) under ADR-2608130100 and ADR-0093.",
   "crossOntologyLinks": true,
@@ -17,7 +17,8 @@
     "validate": "pnpm run build-sdk && node cli.mts validate",
     "inspect": "pnpm run build-sdk && node cli.mts inspect",
     "typecheck": "pnpm run build-sdk && tsc --noEmit -p tsconfig.json",
-    "test": "pnpm run build-sdk && node --test osdk.test.mts",
+    "test:rules": "node --test rules.test.mts recovery-drill.test.mts pqc-interop.test.mts",
+    "test": "pnpm run test:rules && pnpm run build-sdk && node --test osdk.test.mts",
     "check": "pnpm run verify-sdk && pnpm run typecheck && pnpm run test"
   },
   "dependencies": {

@@ -46,9 +46,17 @@ Owner decision 2026-12-08 (JUN-1649), Jun's reply: "Dev-only ontology (a)".
   funds role is out of scope. Where the mirror and the native code differ,
   the native code is right; report the difference instead of changing the
   native side to match.
+- `osdk/recovery-drill.test.mts` plays loss, compromise and hostile recovery
+  against the mirror with throwaway in-memory keys. It is not a ceremony.
+  `osdk/pqc-interop.test.mts` reproduces the pinned NIST ACVP vectors and the
+  published `kagi/kem/v1` fixtures with OpenSSL. It is not an outside review.
+  These three tests need only Node 24.7 or newer: `pnpm run test:rules` in
+  `osdk/`, no install. They are hand-written: a run of the ontology generator
+  must not remove them.
 - It is outside the native build, packaging and execution path. `bin/kagi`,
   `kotoba/`, `test/native/` and the native locks must not reference it, and
-  `osdk/ontology.test.mts` checks this. Nothing falls back from native to it.
+  `osdk/recovery-drill.test.mts` checks this. Nothing falls back from native
+  to it.
 - A CI job for it, if one is added, is hosted tooling. Name it as such, and
   don't make it a required check.
 - It does not relax the native-only rule above for the signer, custody, or
